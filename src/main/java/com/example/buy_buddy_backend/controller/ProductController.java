@@ -28,6 +28,11 @@ public class ProductController {
         return productService.getAllProducts();
     }
 
+    @GetMapping("/")
+    public ResponseEntity<String> status() {
+        return ResponseEntity.ok("Product service is running");
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable Long id) {
         Product product = productService.getProductById(id);
